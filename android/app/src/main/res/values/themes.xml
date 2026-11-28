@@ -1,0 +1,8 @@
+<resources>
+    <style name="LaunchTheme" parent="io.flutter.embedding.android.FlutterLauncherTheme">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <style name="NormalTheme" parent="io.flutter.embedding.android.FlutterActivityTheme">
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>
