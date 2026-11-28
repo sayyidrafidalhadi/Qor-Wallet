@@ -33,6 +33,8 @@ jobs:
           storeFile=keystore.jks
           EOF
       - run: flutter build apk --release --stacktrace
+        env:
+          JAVA_HOME: /usr/lib/jvm/temurin-25-jdk-amd64
       - uses: actions/upload-artifact@v4
         with:
           name: qorwallet-apk
