@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Java version diagnostic
+        run: java -version && echo "JAVA_HOME=$JAVA_HOME"
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.x'
