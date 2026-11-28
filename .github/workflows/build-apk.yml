@@ -9,8 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Java version diagnostic
-        run: java -version && echo "JAVA_HOME=$JAVA_HOME"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.x'
@@ -34,7 +36,7 @@ jobs:
           EOF
       - run: flutter build apk --release
         env:
-          JAVA_HOME: /usr/lib/jvm/temurin-25-jdk-amd64
+          JAVA_HOME: ${{ steps.setup-java.outputs.java-home }}
       - uses: actions/upload-artifact@v4
         with:
           name: qorwallet-apk
