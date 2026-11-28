@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'transactions_screen.dart';
+
 class QorWalletHome extends ConsumerStatefulWidget {
   const QorWalletHome({super.key});
 
@@ -13,7 +15,7 @@ class _QorWalletHomeState extends ConsumerState<QorWalletHome> {
 
   final _pages = const [
     Center(child: Text('Dashboard')),
-    Center(child: Text('Transactions')),
+    TransactionsScreen(),
     Center(child: Text('Categories')),
     Center(child: Text('Budgets')),
     Center(child: Text('Reports')),
