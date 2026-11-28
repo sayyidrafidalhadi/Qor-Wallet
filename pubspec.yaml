@@ -30,6 +30,5 @@ dev_dependencies:
   mocktail: ^1.0.3
 
 flutter:
-  uses-material3: true
   assets:
     - assets/
