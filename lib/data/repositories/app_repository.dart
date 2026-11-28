@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-import '../data/models/category.dart';
-import '../data/models/transaction.dart';
-import '../services/local_store.dart';
+import '../models/category.dart';
+import '../models/transaction.dart';
+import '../../services/local_store.dart';
 
 class AppRepository {
   final LocalStore _store = LocalStore();
