@@ -23,4 +23,3 @@ class LocalStore {
     await f.writeAsString(jsonEncode(data));
   }
 }
-EOF

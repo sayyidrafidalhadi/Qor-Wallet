@@ -13,13 +13,13 @@ class QorWalletHome extends ConsumerStatefulWidget {
 class _QorWalletHomeState extends ConsumerState<QorWalletHome> {
   int _index = 0;
 
-  final _pages = const [
-    Center(child: Text('Dashboard')),
-    TransactionsScreen(),
-    Center(child: Text('Categories')),
-    Center(child: Text('Budgets')),
-    Center(child: Text('Reports')),
-    Center(child: Text('Settings')),
+  final _pages = [
+    const Center(child: Text('Dashboard')),
+    const TransactionsScreen(),
+    const Center(child: Text('Categories')),
+    const Center(child: Text('Budgets')),
+    const Center(child: Text('Reports')),
+    const Center(child: Text('Settings')),
   ];
 
   @override
@@ -46,4 +46,3 @@ class _QorWalletHomeState extends ConsumerState<QorWalletHome> {
     );
   }
 }
-EOF

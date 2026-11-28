@@ -19,7 +19,8 @@ class TransactionsScreen extends ConsumerWidget {
           if (items.isEmpty) {
             return const Center(child: Text('No transactions yet'));
           }
-          final sorted = [...items]..sort((a, b) => b.date.compareTo(a.date));
+          final sorted = List<Transaction>.from(items)
+            ..sort((a, b) => b.date.compareTo(a.date));
           return ListView.builder(
             itemCount: sorted.length,
             itemBuilder: (_, i) {
@@ -37,13 +38,13 @@ class TransactionsScreen extends ConsumerWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _add(context, ref),
+        onPressed: () => _add(ref),
         child: const Icon(Icons.add),
       ),
     );
   }
 
-  Future<void> _add(BuildContext context, WidgetRef ref) async {
+  Future<void> _add(WidgetRef ref) async {
     final repo = ref.read(repositoryProvider);
     final t = Transaction(
       id: repo.newId(),
@@ -58,4 +59,3 @@ class TransactionsScreen extends ConsumerWidget {
     ref.invalidate(transactionsProvider);
   }
 }
-EOF
